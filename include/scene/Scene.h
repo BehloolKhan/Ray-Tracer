@@ -2,13 +2,13 @@
 #ifndef SCENE_H
 #define SCENE_H
 
-#include "Sphere.h"
+#include "../../include/geometry/Sphere.h"
 #include <vector>
-#include "light.h"
+#include "../../include/scene/Light.h"
 #include "ChildLights.h"
 #include "../core/Vec3.h"
-#include "BoundingTree.h"
-#include "ListSpheres.h"
+#include "../../include/acceleration/BoundingTree.h"
+#include "../../include/geometry/ListSpheres.h"
 
 class Scene {
 private:
@@ -34,7 +34,7 @@ public:
 	//method is responsible for setting up all
 	//the lights and spheres in scene
 	//
-	void setUpScene();
+	void setUpScene(const char* filePath);
 	//method is responsible for returing spheres
 	//
 	std::vector<Sphere>& getSpheres();

@@ -39,8 +39,8 @@ int main() {
 	//
 	Scene scene;
 	Canvas canvas{}; //use curly brace to initialise Canvas object;
-
-	scene.setUpScene(); //get the information we need;
+	std::string filePath = "scenes/first.scene";
+	scene.setUpScene(filePath.c_str()); //get the information we need;
 	unsigned int num_threads = std::thread::hardware_concurrency();
 	if (num_threads == 0) {
 		num_threads = 2;

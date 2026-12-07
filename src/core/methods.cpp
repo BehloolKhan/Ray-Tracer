@@ -9,7 +9,7 @@
 #include <vector>
 #include <iostream>
 #include "../../include/scene/Scene.h"
-#include "methods.h"
+#include "../../include/core/methods.h"
 #include "../../testFile.h"
 
 //method that returns the corresponding co-ordinate on the view port for a

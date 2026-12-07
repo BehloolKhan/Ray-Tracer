@@ -1,5 +1,5 @@
-#include "Sphere.h"
-#include "../core/Vec3.h"
+#include "../../include/geometry/Sphere.h"
+#include "../../include/core/Vec3.h"
 
 
 Sphere::Sphere(Vec3 center_, float radius_, std::tuple<int, int, int> color_, int specular_, float reflective_) {

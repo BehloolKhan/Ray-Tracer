@@ -4,12 +4,13 @@
 #ifndef LIST_SPHERES_H
 #define LIST_SPHERES_H
 
-#include <vector>
+#include "../core/Vec3.h"
 #include "Sphere.h"
 #include <limits>
 #include "../acceleration/BoundingTree.h"
 #include <span>
 #include <tuple>
+#include <vector>
 
 
 struct ListSpheres {
@@ -30,11 +31,11 @@ struct ListSpheres {
 
 	//sets the axis of which the range is the greatest
 	//
-	void setTheMaxDimension();
+	void setTheMaxDimension(std::span<Sphere>data);
 
 	//sorting the list of the spheres in order of max_dimesnion
 	//
-	void sort();
+	void sort(std::span<Sphere>data);
 
 	//next we need to recursively divide the list
 	//into left and right

@@ -1,11 +1,13 @@
-#include "Scene.h"
-#include "Sphere.h"
+#include "../../include/scene/Scene.h"
+#include "../../include/geometry/Sphere.h"
 #include <vector>
-#include "light.h"
-#include "ChildLights.h"
+#include "../../include/scene/Light.h"
+#include "../../include/scene/ChildLights.h"
 #include <iostream>
 #include <limits>
 #include <cmath>
+#include "../../include/geometry/ListSpheres.h"
+#include <string>
 
 //method to compute the average of two extreme co-ordinates
 //
@@ -105,13 +107,14 @@ void Scene::setUpLights() {
 	Lights.push_back(new Light("ambient", intensity));
 }
 
-void Scene::setUpScene() {
+void Scene::setUpScene(const char* filePath) {
+
 	setUpSpheres();
 	setUpLights();
 	//need to set up the bounding boxes now:
 	//
-	spheresCollection.setTheMaxDimension();
-	spheresCollection.sort();
+	spheresCollection.setTheMaxDimension(spheresCollection.spheres);
+	spheresCollection.sort(spheresCollection.spheres);
 	spheresCollection.setBoundingTree(spheresCollection.spheres, spheresCollection.boundingTree, 0, spheresCollection.spheres.size());
 }
 

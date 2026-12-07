@@ -1,7 +1,7 @@
-#include "ListSpheres.h"
+#include "../../include/geometry/ListSpheres.h"
 #include <algorithm>
-#include "Sphere.h"
-#include "../core/methods.h"
+#include "../../include/geometry/Sphere.h"
+#include "../../include/core/methods.h"
 
 
 Vec3* ListSpheres::setBoundingBox(std::span<Sphere>data) {
@@ -50,7 +50,7 @@ Vec3* ListSpheres::setBoundingBox(std::span<Sphere>data) {
 
 }
 
-void ListSpheres::setTheMaxDimension() {
+void ListSpheres::setTheMaxDimension(std::span<Sphere>spheres) {
 
 	Vec3* results = setBoundingBox(spheres);
 
@@ -107,7 +107,7 @@ bool compareZ(Sphere& A, Sphere& B) {
 	return false;
 }
 
-void ListSpheres::sort() {
+void ListSpheres::sort(std::span<Sphere>data) {
 	if (max_dimension == 'x') {
 		std::sort(spheres.begin(), spheres.end(), compareX);
 	}

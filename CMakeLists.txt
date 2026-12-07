@@ -4,4 +4,15 @@ project(RayTracer)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(RayTracer main.cpp "core/Constants.h" "core/Canvas.h" "scene/Sphere.h" "core/Vec3.h" "core/methods.cpp" "core/Vec3.cpp" "core/methods.h" "scene/Sphere.cpp" "core/Canvas.cpp" "scene/Scene.h" "scene/Scene.cpp" "scene/Light.h" "scene/Light.cpp" "scene/ChildLights.h" "scene/ChildLights.cpp" "testFile.h" "scene/BoundingTree.h" "scene/boundingBox.h" "scene/BoundingTree.cpp" "scene/boundingBox.cpp" "scene/ListSpheres.h" "scene/ListSpheres.cpp")
+# Automatically collect all source files from the src directory
+file(GLOB_RECURSE SOURCES "src/*.cpp")
+file(GLOB_RECURSE EXT_SOURCES "C:/BigProjects/LinAlg/src/code/*.cpp")
+
+# Create executable with main.cpp and all source files
+add_executable(RayTracer main.cpp ${SOURCES} ${EXT_SOURCES} "include/geometry/Ray.h" "src/geometry/Ray.cpp")
+
+# Tell CMake where to look for header files
+target_include_directories(RayTracer PRIVATE include)
+
+# Tell CMake where to look for external header files
+target_include_directories(RayTracer SYSTEM PRIVATE "C:/BigProjects/LinAlg/src/include")

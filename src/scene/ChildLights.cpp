@@ -1,6 +1,7 @@
-#include "ChildLights.h"
-#include "Light.h"
-#include "../core/Vec3.h"
+#include "../../include/scene/ChildLights.h"
+#include "../../include/scene/Light.h"
+#include "../../include/core/Vec3.h"
+#include <string>
 
 PointLight::PointLight(std::string type_, float intensity_, const Vec3& position_) : Light(type_, intensity_) {
 	this->position = position_;
