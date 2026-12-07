@@ -24,7 +24,7 @@ void Scene::setUpSpheres() {
 		//grabbing co-ordinates
 		//
 		float x, y, z;
-		std::cout << "Enter the x, y and z co-ordinates and use space to seperate them: ";
+		std::cout << "Enter the x, y and z co-ordinates of the centre of your sphere and use space to seperate them: ";
 
 		std::cin >> x;
 		std::cin >> y;
@@ -46,13 +46,13 @@ void Scene::setUpSpheres() {
 		//getting the specular value for spheres
 		//
 		int specular_;
-		std::cout << "Enter the specular factor for given sphere";
+		std::cout << "Enter the specular factor for given sphere: ";
 		std::cin >> specular_;
 
 		//getting the reflectiveness of sphere
 		//
 		float reflection_;
-		std::cout << "Enter reflective value - from 0.0 to 1.0";
+		std::cout << "Enter reflective value - from 0.0 to 1.0: ";
 		std::cin >> reflection_;
 
 		spheresCollection.spheres.push_back(Sphere(Vec3(x, y, z), radius, std::tuple<int, int, int>(R, G, B), specular_, reflection_));
