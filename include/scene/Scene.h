@@ -9,6 +9,9 @@
 #include "../core/Vec3.h"
 #include "../../include/acceleration/BoundingTree.h"
 #include "../../include/geometry/ListSpheres.h"
+#include "json.hpp"
+
+typedef nlohmann::json json;
 
 class Scene {
 private:
@@ -20,6 +23,14 @@ private:
 	char BoundingAxis;
 
 	BoundingTree BoundingSpheres;
+
+	//method that sets up the spheres from JSON file
+	//
+	void setUpSpheresFromJson(const char* filePath);
+
+	//method sets up the light sources from JSON file
+	//
+	void setUpLightsFromJson(const char* filePath);
 
 public:
 
