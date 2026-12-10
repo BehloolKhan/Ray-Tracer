@@ -39,17 +39,17 @@
     "Lights": [
         {
             "type": "ambient",
-            "intensity": 0.0
+            "intensity": 0.2
         },
         {
             "type": "point",
-            "intensity": 0.0,
-            "location": [0.0, 0.0, 0.0]
+            "intensity": 0.6,
+            "location": [2.0, 1.0, 0.0]
         },
         {
             "type": "directional",
-            "intensity": 0.0,
-            "direction": [0.0, 0.0, 0.0]
+            "intensity": 0.2,
+            "direction": [1.0, 4.0, 4.0]
         }
     ]
 }
