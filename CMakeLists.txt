@@ -9,7 +9,7 @@ file(GLOB_RECURSE SOURCES "src/*.cpp")
 file(GLOB_RECURSE EXT_SOURCES "C:/BigProjects/LinAlg/src/code/*.cpp")
 
 # Create executable with main.cpp and all source files
-add_executable(RayTracer main.cpp ${SOURCES} ${EXT_SOURCES} "include/geometry/Ray.h" "src/geometry/Ray.cpp" "scenes/practicingJson/traversingScene.cpp")
+add_executable(RayTracer main.cpp ${SOURCES} ${EXT_SOURCES} "include/geometry/Ray.h" "src/geometry/Ray.cpp")
 
 # Tell CMake where to look for header files
 target_include_directories(RayTracer PRIVATE include)
