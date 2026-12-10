@@ -39,7 +39,7 @@ int main() {
 	//
 	Scene scene;
 	Canvas canvas{}; //use curly brace to initialise Canvas object;
-	std::string filePath = "scenes/first.scene";
+	std::string filePath = R"(C:\BigProjects\Ray-Tracer\scenes\first.json)";
 	scene.setUpScene(filePath.c_str()); //get the information we need;
 	unsigned int num_threads = std::thread::hardware_concurrency();
 	if (num_threads == 0) {
