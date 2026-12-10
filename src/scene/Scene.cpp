@@ -8,6 +8,10 @@
 #include <cmath>
 #include "../../include/geometry/ListSpheres.h"
 #include <string>
+#include <fstream>
+#include "json.hpp"
+
+typedef nlohmann::json json;
 
 //method to compute the average of two extreme co-ordinates
 //
@@ -109,10 +113,98 @@ void Scene::setUpLights() {
 	Lights.push_back(new Light("ambient", intensity));
 }
 
+void Scene::setUpSpheresFromJson(const char* filePath) {
+	std::ifstream file(filePath);
+	if (!file.is_open()) {
+		std::cerr << "Error: Unable to open JSON file at " << filePath << std::endl;
+		return;
+	}
+
+	json jsonData;
+	file >> jsonData;
+	file.close();
+
+	if (jsonData.contains("Spheres") && jsonData["Spheres"].is_array()) {
+		for (const auto& sphereData : jsonData["Spheres"]) {
+			if (sphereData.contains("location") && sphereData.contains("radius") &&
+				sphereData.contains("color") && sphereData.contains("specular") &&
+				sphereData.contains("reflective value")) {
+
+				// Extract location
+				const auto& location = sphereData["location"];
+				float x = location[0].get<float>();
+				float y = location[1].get<float>();
+				float z = location[2].get<float>();
+
+				// Extract other properties
+				float radius = sphereData["radius"].get<float>();
+
+				// Extract color
+				const auto& color = sphereData["color"];
+				int R = color[0].get<int>();
+				int G = color[1].get<int>();
+				int B = color[2].get<int>();
+
+				// Extract specular and reflective value
+				int specular_ = sphereData["specular"].get<int>();
+				float reflection_ = sphereData["reflective value"].get<float>();
+
+				// Add sphere to collection
+				spheresCollection.spheres.push_back(Sphere(Vec3(x, y, z), radius, std::tuple<int, int, int>(R, G, B), specular_, reflection_));
+			}
+		}
+	}
+}
+
+void Scene::setUpLightsFromJson(const char* filePath) {
+	std::ifstream file(filePath);
+	if (!file.is_open()) {
+		std::cerr << "Error: Unable to open JSON file at " << filePath << std::endl;
+		return;
+	}
+
+	json jsonData;
+	file >> jsonData;
+	file.close();
+
+	if (jsonData.contains("Lights") && jsonData["Lights"].is_array()) {
+		for (const auto& lightData : jsonData["Lights"]) {
+			if (lightData.contains("type") && lightData.contains("intensity")) {
+				std::string type = lightData["type"].get<std::string>();
+				float intensity = lightData["intensity"].get<float>();
+
+				if (type == "ambient") {
+					Lights.push_back(new Light(type, intensity));
+				}
+				else if (type == "point") {
+					if (lightData.contains("location")) {
+						const auto& location = lightData["location"];
+						float x = location[0].get<float>();
+						float y = location[1].get<float>();
+						float z = location[2].get<float>();
+						Lights.push_back(new PointLight(type, intensity, Vec3(x, y, z)));
+					}
+				}
+				else if (type == "directional") {
+					if (lightData.contains("direction")) {
+						const auto& direction = lightData["direction"];
+						float x = direction[0].get<float>();
+						float y = direction[1].get<float>();
+						float z = direction[2].get<float>();
+						Lights.push_back(new DirectionalLight(type, intensity, Vec3(x, y, z)));
+					}
+				}
+			}
+		}
+	}
+}
+
 void Scene::setUpScene(const char* filePath) {
 
-	setUpSpheres();
-	setUpLights();
+	//setUpSpheres();
+	//setUpLights();
+	setUpSpheresFromJson(filePath);
+	setUpLightsFromJson(filePath);
 	//need to set up the bounding boxes now:
 	//
 	spheresCollection.setTheMaxDimension(spheresCollection.spheres);
