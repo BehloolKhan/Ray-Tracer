@@ -16,6 +16,8 @@ float average(float x, float y) {
 }
 
 void Scene::setUpSpheres() {
+
+
 	int numberSpheres;
 	std::cout << "What is the number of spheres?: ";
 	std::cin >> numberSpheres;
